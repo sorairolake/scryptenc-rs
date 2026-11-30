@@ -127,12 +127,6 @@ impl From<scrypt::Params> for Params {
 #[expect(clippy::fallible_impl_from)]
 impl From<Params> for scrypt::Params {
     fn from(params: Params) -> Self {
-        Self::new(
-            params.log_n(),
-            params.r(),
-            params.p(),
-            Self::RECOMMENDED_LEN,
-        )
-        .unwrap()
+        Self::new(params.log_n(), params.r(), params.p()).unwrap()
     }
 }

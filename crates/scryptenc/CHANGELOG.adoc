@@ -23,6 +23,7 @@ project adheres to https://semver.org/[Semantic Versioning].
 * Change to consume instances when encrypting and decrypting
   ({pull-request-url}/822[#822])
 * Bump MSRV to 1.95.0 ({pull-request-url}/1034[#1034])
+* Update `scrypt` to 0.12.0 ({pull-request-url}/1037[#1037])
 
 == {compare-url}/scryptenc-v0.9.10\...scryptenc-v0.10.0[0.10.0] - 2025-07-28
 

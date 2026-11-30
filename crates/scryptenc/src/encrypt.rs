@@ -57,7 +57,7 @@ impl<'m> Encryptor<'m> {
     /// let data = b"Hello, world!\n";
     /// let passphrase = "passphrase";
     ///
-    /// let params = Params::new(10, 8, 1, Params::RECOMMENDED_LEN).unwrap();
+    /// let params = Params::new(10, 8, 1).unwrap();
     /// let cipher = Encryptor::with_params(data, passphrase, params);
     /// ```
     pub fn with_params(
@@ -103,7 +103,7 @@ impl<'m> Encryptor<'m> {
     /// let data = b"Hello, world!\n";
     /// let passphrase = "passphrase";
     ///
-    /// let params = Params::new(10, 8, 1, Params::RECOMMENDED_LEN).unwrap();
+    /// let params = Params::new(10, 8, 1).unwrap();
     /// let cipher = Encryptor::with_params(data, passphrase, params);
     /// let mut buf = [u8::default(); 142];
     /// cipher.encrypt(&mut buf);
@@ -140,7 +140,7 @@ impl<'m> Encryptor<'m> {
     /// let data = b"Hello, world!\n";
     /// let passphrase = "passphrase";
     ///
-    /// let params = Params::new(10, 8, 1, Params::RECOMMENDED_LEN).unwrap();
+    /// let params = Params::new(10, 8, 1).unwrap();
     /// let cipher = Encryptor::with_params(data, passphrase, params);
     /// let ciphertext = cipher.encrypt_to_vec();
     /// assert_ne!(ciphertext, data);
@@ -164,7 +164,7 @@ impl<'m> Encryptor<'m> {
     /// let data = b"Hello, world!\n";
     /// let passphrase = "passphrase";
     ///
-    /// let params = Params::new(10, 8, 1, Params::RECOMMENDED_LEN).unwrap();
+    /// let params = Params::new(10, 8, 1).unwrap();
     /// let cipher = Encryptor::with_params(data, passphrase, params);
     /// assert_eq!(cipher.out_len(), 142);
     /// ```
@@ -213,7 +213,7 @@ pub fn encrypt(plaintext: impl AsRef<[u8]>, passphrase: impl AsRef<[u8]>) -> Vec
 /// let data = b"Hello, world!\n";
 /// let passphrase = "passphrase";
 ///
-/// let params = Params::new(10, 8, 1, Params::RECOMMENDED_LEN).unwrap();
+/// let params = Params::new(10, 8, 1).unwrap();
 /// let ciphertext = scryptenc::encrypt_with_params(data, passphrase, params);
 /// assert_ne!(ciphertext, data);
 /// ```
