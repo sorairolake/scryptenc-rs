@@ -122,10 +122,7 @@ impl Header {
         let magic_number = Self::MAGIC_NUMBER;
         let version = Version::default();
         let params = params.into();
-        let salt = {
-            let mut rng: StdRng = rand::make_rng();
-            rng.random()
-        };
+        let salt = rand::make_rng::<StdRng>().random();
         let checksum = Checksum::default();
         let mac = HeaderMacOutput::default();
         Self {
