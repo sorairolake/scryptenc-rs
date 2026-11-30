@@ -28,7 +28,7 @@ anyhow.workspace = true
 byte-unit = "5.2.0"
 clap = { workspace = true, features = ["wrap_help"] }
 clap_complete = "4.6.3"
-clap_complete_nushell = "4.6.0"
+clap_complete_nushell = "4.6.3"
 dialoguer.workspace = true
 fraction = { version = "0.17.0", default-features = false }
 jiff = { version = "1.0.0", default-features = false, features = ["std"] }
