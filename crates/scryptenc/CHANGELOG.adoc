@@ -18,11 +18,11 @@ project adheres to https://semver.org/[Semantic Versioning].
 
 === Changed
 
-* Bump MSRV to 1.88.0 ({pull-request-url}/744[#744])
 * Change getters for types that implement the `Copy` trait to pass-by-value
   ({pull-request-url}/822[#822])
 * Change to consume instances when encrypting and decrypting
   ({pull-request-url}/822[#822])
+* Bump MSRV to 1.95.0 ({pull-request-url}/1034[#1034])
 
 == {compare-url}/scryptenc-v0.9.10\...scryptenc-v0.10.0[0.10.0] - 2025-07-28
 
