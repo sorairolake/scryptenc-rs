@@ -22,7 +22,7 @@ type U128Fraction = GenericFraction<u128>;
 
 const SECOND: Duration = Duration::from_secs(1);
 
-static SYSTEM: LazyLock<System> = LazyLock::new(System::new_all);
+static SYSTEM: LazyLock<System> = LazyLock::new(|| System::new_all().unwrap());
 static OPERATIONS_PER_SECOND: LazyLock<u64> = LazyLock::new(get_scrypt_performance);
 
 /// The error type for this module.
