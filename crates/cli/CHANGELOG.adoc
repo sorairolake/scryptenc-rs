@@ -27,7 +27,7 @@ project adheres to https://semver.org/[Semantic Versioning].
 
 === Changed
 
-* Bump MSRV to 1.95.0 ({pull-request-url}/744[#744])
+* Bump MSRV to 1.95.0 ({pull-request-url}/1034[#1034])
 
 == {compare-url}/scryptenc-cli-v0.8.0\...scryptenc-cli-v0.8.1[0.8.1] - 2025-07-28
 
