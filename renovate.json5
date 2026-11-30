@@ -16,6 +16,9 @@
     extends: [":maintainLockFilesWeekly"],
     rangeStrategy: "bump",
   },
+  deno: {
+    extends: [":maintainLockFilesWeekly"],
+  },
   npm: {
     extends: [":maintainLockFilesWeekly"],
   },
