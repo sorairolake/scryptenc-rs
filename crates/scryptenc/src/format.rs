@@ -14,7 +14,7 @@ use hmac::{
         typenum::{U32, Unsigned},
     },
 };
-use rand::{Rng, SeedableRng, rngs::StdRng};
+use rand::{RngExt, rngs::StdRng};
 use sha2::{Digest, Sha256};
 
 use crate::{Aes256Ctr128BE, Error, HmacSha256, HmacSha256Key, HmacSha256Output, Params, Result};
@@ -122,7 +122,10 @@ impl Header {
         let magic_number = Self::MAGIC_NUMBER;
         let version = Version::default();
         let params = params.into();
-        let salt = StdRng::from_entropy().r#gen();
+        let salt = {
+            let mut rng: StdRng = rand::make_rng();
+            rng.random()
+        };
         let checksum = Checksum::default();
         let mac = HeaderMacOutput::default();
         Self {
