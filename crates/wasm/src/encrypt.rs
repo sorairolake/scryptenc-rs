@@ -31,7 +31,7 @@ pub fn encrypt_with_params(
     r: u32,
     p: u32,
 ) -> Result<Vec<u8>, JsError> {
-    let params = Params::new(log_n, r, p, Params::RECOMMENDED_LEN)?;
+    let params = Params::new(log_n, r, p)?;
     Ok(scryptenc::encrypt_with_params(
         plaintext, passphrase, params,
     ))
