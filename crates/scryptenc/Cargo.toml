@@ -23,7 +23,7 @@ all-features = true
 default = ["std"]
 alloc = []
 serde = ["dep:serde"]
-std = ["alloc", "scrypt/std"]
+std = ["alloc"]
 
 [[example]]
 name = "decrypt"
@@ -41,13 +41,13 @@ required-features = ["serde", "std"]
 aes = "0.9.4"
 ctr = "0.10.1"
 hmac = "0.13.0"
-scrypt = { version = "0.11.0", default-features = false }
+scrypt = { version = "0.12.0", default-features = false }
 sha2 = { version = "0.11.1", default-features = false }
 
 [dependencies.rand]
-version = "0.8.6"
+version = "0.10.4"
 default-features = false
-features = ["getrandom", "std_rng"]
+features = ["std_rng", "sys_rng"]
 
 [dependencies.serde]
 version = "1.0.229"
