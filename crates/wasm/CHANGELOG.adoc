@@ -18,7 +18,7 @@ project adheres to https://semver.org/[Semantic Versioning].
 
 === Changed
 
-* Bump MSRV to 1.88.0 ({pull-request-url}/744[#744])
+* Bump MSRV to 1.95.0 ({pull-request-url}/744[#744])
 
 == {compare-url}/scryptenc-wasm-v0.2.4\...scryptenc-wasm-v0.3.0[0.3.0] - 2025-07-28
 
