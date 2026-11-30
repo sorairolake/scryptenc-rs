@@ -151,8 +151,7 @@ impl Header {
         let log_n = data[7];
         let r = u32::from_be_bytes(data[8..12].try_into().unwrap());
         let p = u32::from_be_bytes(data[12..16].try_into().unwrap());
-        let params =
-            scrypt::Params::new(log_n, r, p, scrypt::Params::RECOMMENDED_LEN).map(Params::from)?;
+        let params = scrypt::Params::new(log_n, r, p).map(Params::from)?;
         let salt = data[16..48].try_into().unwrap();
         let checksum = Checksum::default();
         let mac = HeaderMacOutput::default();
