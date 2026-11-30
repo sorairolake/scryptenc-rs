@@ -20,7 +20,7 @@
 //! let passphrase = "passphrase";
 //!
 //! // Encrypt `data` using `passphrase`.
-//! let params = Params::new(10, 8, 1, Params::RECOMMENDED_LEN).unwrap();
+//! let params = Params::new(10, 8, 1).unwrap();
 //! let ciphertext = Encryptor::with_params(data, passphrase, params).encrypt_to_vec();
 //! assert_ne!(ciphertext, data);
 //!
@@ -44,7 +44,7 @@
 //! let passphrase = "passphrase";
 //!
 //! // Encrypt `data` using `passphrase`.
-//! let params = Params::new(10, 8, 1, Params::RECOMMENDED_LEN).unwrap();
+//! let params = Params::new(10, 8, 1).unwrap();
 //! let cipher = Encryptor::with_params(data, passphrase, params);
 //! let mut buf = [u8::default(); 142];
 //! cipher.encrypt(&mut buf);

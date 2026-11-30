@@ -58,7 +58,7 @@ fn main() -> anyhow::Result<()> {
         .with_confirmation("Confirm passphrase", "Passphrases mismatch, try again")
         .interact()
         .context("could not read passphrase")?;
-    let params = Params::new(opt.log_n, opt.r, opt.p, Params::RECOMMENDED_LEN)?;
+    let params = Params::new(opt.log_n, opt.r, opt.p)?;
     let ciphertext = scryptenc::encrypt_with_params(plaintext, passphrase, params);
 
     if let Some(file) = opt.output {

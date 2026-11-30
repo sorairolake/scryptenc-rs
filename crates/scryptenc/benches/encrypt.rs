@@ -18,7 +18,7 @@ fn encrypt(b: &mut Bencher) {
         Encryptor::with_params(
             &TEST_DATA,
             PASSPHRASE,
-            Params::new(10, 8, 1, Params::RECOMMENDED_LEN).unwrap(),
+            Params::new(10, 8, 1).unwrap(),
         )
         .encrypt_to_vec()
     });
