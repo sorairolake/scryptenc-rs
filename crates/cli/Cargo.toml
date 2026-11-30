@@ -34,7 +34,7 @@ fraction = { version = "0.17.0", default-features = false }
 jiff = { version = "1.0.0", default-features = false, features = ["std"] }
 scryptenc = { path = "../scryptenc", version = "0.10.0" }
 serde = { version = "1.0.228", features = ["derive"], optional = true }
-serde_json = { version = "1.0.149", optional = true }
+serde_json = { version = "1.0.154", optional = true }
 sysexits = "0.13.0"
 sysinfo = "0.40.4"
 thiserror = "2.0.18"
