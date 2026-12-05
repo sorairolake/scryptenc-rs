@@ -153,7 +153,7 @@ fn get_scrypt_performance() -> u64 {
 pub fn new(max_memory: Option<Byte>, max_memory_fraction: Rate, max_time: Time) -> scrypt::Params {
     let mem_limit = get_memory_to_use(max_memory, max_memory_fraction);
     let ops_limit = match (U128Fraction::from(*OPERATIONS_PER_SECOND)
-        * U128Fraction::from_fraction(max_time.as_secs_f64().into()))
+        * U128Fraction::from_fraction(Fraction::from(max_time.as_secs_f64())))
     .floor()
     .to_u128()
     {
@@ -206,7 +206,7 @@ pub fn check(
 ) -> Result<(), Error> {
     let mem_limit = get_memory_to_use(max_memory, max_memory_fraction);
     let ops_limit = (U128Fraction::from(*OPERATIONS_PER_SECOND)
-        * U128Fraction::from_fraction(max_time.as_secs_f64().into()))
+        * U128Fraction::from_fraction(Fraction::from(max_time.as_secs_f64())))
     .floor()
     .to_u128()
     .unwrap();
