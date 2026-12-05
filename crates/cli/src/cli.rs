@@ -520,14 +520,14 @@ mod tests {
 
     #[test]
     fn deref_rate() {
-        assert_eq!(*Rate(Fraction::from(0.5)), Fraction::from(0.5));
+        assert_eq!(*Rate(0.5.into()), Fraction::from(0.5));
     }
 
     #[test]
     fn from_str_rate() {
-        assert_eq!(Rate::from_str("0.5").unwrap(), Rate(Fraction::from(0.5)));
-        assert_eq!(Rate::from_str("+0.5").unwrap(), Rate(Fraction::from(0.5)));
-        assert_eq!(Rate::from_str("1/2").unwrap(), Rate(Fraction::from(0.5)));
+        assert_eq!(Rate::from_str("0.5").unwrap(), Rate(0.5.into()));
+        assert_eq!(Rate::from_str("+0.5").unwrap(), Rate(0.5.into()));
+        assert_eq!(Rate::from_str("1/2").unwrap(), Rate(0.5.into()));
     }
 
     #[test]

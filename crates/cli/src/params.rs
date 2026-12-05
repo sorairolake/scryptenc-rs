@@ -144,7 +144,9 @@ fn get_scrypt_performance() -> u64 {
         }
     };
 
-    u64::try_from((u128::from(i) * SECOND.as_nanos()) / elapsed.as_nanos()).unwrap()
+    ((u128::from(i) * SECOND.as_nanos()) / elapsed.as_nanos())
+        .try_into()
+        .unwrap()
 }
 
 /// Creates the encryption parameters from resources.
@@ -167,7 +169,7 @@ pub fn new(max_memory: Option<Byte>, max_memory_fraction: Rate, max_time: Time) 
     let mut p = 1;
 
     let max_n = if ops_limit < (u128::from(mem_limit) / 32) {
-        u64::try_from(ops_limit / (u128::from(r) * 4)).unwrap()
+        (ops_limit / (u128::from(r) * 4)).try_into().unwrap()
     } else {
         mem_limit / (u64::from(r) * 128)
     };
