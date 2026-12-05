@@ -235,8 +235,8 @@ impl DerivedKey {
 
     /// Creates a new `DerivedKey`.
     pub fn new(dk: [u8; Self::SIZE]) -> Self {
-        let encrypt = Aes256Ctr128BEKey::try_from(&dk[..32]).unwrap();
-        let mac = HmacSha256Key::try_from(&dk[32..]).unwrap();
+        let encrypt = dk[..32].try_into().unwrap();
+        let mac = dk[32..].try_into().unwrap();
         Self { encrypt, mac }
     }
 
