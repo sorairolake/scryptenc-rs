@@ -65,7 +65,7 @@ impl<'c> Decryptor<'c> {
             header.verify_mac(&dk.mac(), ciphertext[64..HEADER_SIZE].try_into().unwrap())?;
             let (ciphertext, mac) =
                 ciphertext[HEADER_SIZE..].split_at(ciphertext.len() - HEADER_SIZE - TAG_SIZE);
-            let mac = HmacSha256Output::try_from(mac).unwrap();
+            let mac = mac.try_into().unwrap();
             Ok(Self {
                 header,
                 dk,
