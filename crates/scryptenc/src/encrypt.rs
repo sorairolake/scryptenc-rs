@@ -46,7 +46,6 @@ impl<'m> Encryptor<'m> {
         Self::with_params(plaintext, passphrase, Params::default())
     }
 
-    #[expect(clippy::missing_panics_doc)]
     /// Creates a new `Encryptor` with the specified [`Params`].
     ///
     /// # Examples
@@ -110,7 +109,7 @@ impl<'m> Encryptor<'m> {
     /// assert_ne!(buf.as_slice(), data);
     /// ```
     pub fn encrypt<B: AsMut<[u8]> + ?Sized>(self, buf: &mut B) {
-        fn inner<'m>(encryptor: Encryptor<'m>, buf: &mut [u8]) {
+        fn inner(encryptor: &Encryptor<'_>, buf: &mut [u8]) {
             fn compute_mac(data: &[u8], key: &HmacSha256Key) -> HmacSha256Output {
                 let mut mac = HmacSha256::new_from_slice(key).unwrap();
                 mac.update(data);
