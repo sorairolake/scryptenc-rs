@@ -4,8 +4,6 @@
 
 //! Specifications of the scrypt encrypted data format.
 
-use core::mem;
-
 use ctr::cipher::{self, KeySizeUser};
 use hmac::{
     KeyInit, Mac,
@@ -110,11 +108,11 @@ impl Header {
     const MAGIC_NUMBER: MagicNumber = *b"scrypt";
 
     /// The number of bytes of the header.
-    const SIZE: usize = mem::size_of::<MagicNumber>()
-        + mem::size_of::<Version>()
-        + (mem::size_of::<Params>() - (mem::align_of::<Params>() - mem::size_of::<u8>()))
-        + mem::size_of::<Salt>()
-        + mem::size_of::<Checksum>()
+    const SIZE: usize = size_of::<MagicNumber>()
+        + size_of::<Version>()
+        + (size_of::<Params>() - (align_of::<Params>() - size_of::<u8>()))
+        + size_of::<Salt>()
+        + size_of::<Checksum>()
         + <HeaderMac as OutputSizeUser>::OutputSize::USIZE;
 
     /// Creates a new `Header`.
@@ -275,7 +273,7 @@ mod tests {
 
     #[test]
     fn size_of_version() {
-        assert_eq!(mem::size_of::<Version>(), mem::size_of::<u8>());
+        assert_eq!(size_of::<Version>(), size_of::<u8>());
     }
 
     #[test]
