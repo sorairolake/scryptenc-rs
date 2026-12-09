@@ -46,7 +46,6 @@ impl<'m> Encryptor<'m> {
         Self::with_params(plaintext, passphrase, Params::default())
     }
 
-    #[expect(clippy::missing_panics_doc)]
     /// Creates a new `Encryptor` with the specified [`Params`].
     ///
     /// # Examples
@@ -65,7 +64,7 @@ impl<'m> Encryptor<'m> {
         passphrase: impl AsRef<[u8]>,
         params: Params,
     ) -> Self {
-        let inner = |plaintext: &'m [u8], passphrase: &[u8], params: Params| -> Self {
+        fn inner<'m>(plaintext: &'m [u8], passphrase: &[u8], params: Params) -> Encryptor<'m> {
             let mut header = Header::new(params);
 
             // The derived key size is 64 bytes. The first 256 bits are for
@@ -77,12 +76,12 @@ impl<'m> Encryptor<'m> {
 
             header.compute_checksum();
             header.compute_mac(&dk.mac());
-            Self {
+            Encryptor {
                 header,
                 dk,
                 plaintext,
             }
-        };
+        }
         inner(plaintext.as_ref(), passphrase.as_ref(), params)
     }
 
@@ -110,7 +109,7 @@ impl<'m> Encryptor<'m> {
     /// assert_ne!(buf.as_slice(), data);
     /// ```
     pub fn encrypt<B: AsMut<[u8]> + ?Sized>(self, buf: &mut B) {
-        let inner = |encryptor: Self, buf: &mut [u8]| {
+        fn inner(encryptor: &Encryptor<'_>, buf: &mut [u8]) {
             fn compute_mac(data: &[u8], key: &HmacSha256Key) -> HmacSha256Output {
                 let mut mac = HmacSha256::new_from_slice(key).unwrap();
                 mac.update(data);
@@ -126,8 +125,8 @@ impl<'m> Encryptor<'m> {
             cipher.apply_keystream(body);
             let mac = compute_mac(&buf[..bound.1], &encryptor.dk.mac());
             buf[bound.1..].copy_from_slice(&mac);
-        };
-        inner(self, buf.as_mut());
+        }
+        inner(&self, buf.as_mut());
     }
 
     /// Encrypts the plaintext and into a newly allocated [`Vec`].

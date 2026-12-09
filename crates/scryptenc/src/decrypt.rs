@@ -26,7 +26,6 @@ pub struct Decryptor<'c> {
 }
 
 impl<'c> Decryptor<'c> {
-    #[expect(clippy::missing_panics_doc)]
     /// Creates a new `Decryptor`.
     ///
     /// # Errors
@@ -51,7 +50,7 @@ impl<'c> Decryptor<'c> {
     /// let cipher = Decryptor::new(&ciphertext, passphrase).unwrap();
     /// ```
     pub fn new(ciphertext: &'c impl AsRef<[u8]>, passphrase: impl AsRef<[u8]>) -> Result<Self> {
-        let inner = |ciphertext: &'c [u8], passphrase: &[u8]| -> Result<Self> {
+        fn inner<'c>(ciphertext: &'c [u8], passphrase: &[u8]) -> Result<Decryptor<'c>> {
             let mut header = Header::parse(ciphertext)?;
             header.verify_checksum(&ciphertext[48..64])?;
 
@@ -66,13 +65,13 @@ impl<'c> Decryptor<'c> {
             let (ciphertext, mac) =
                 ciphertext[HEADER_SIZE..].split_at(ciphertext.len() - HEADER_SIZE - TAG_SIZE);
             let mac = mac.try_into().unwrap();
-            Ok(Self {
+            Ok(Decryptor {
                 header,
                 dk,
                 ciphertext,
                 mac,
             })
-        };
+        }
         inner(ciphertext.as_ref(), passphrase.as_ref())
     }
 
@@ -105,7 +104,7 @@ impl<'c> Decryptor<'c> {
     /// assert_eq!(buf, *data);
     /// ```
     pub fn decrypt<B: AsMut<[u8]> + ?Sized>(self, buf: &mut B) -> Result<()> {
-        let inner = |decryptor: Self, buf: &mut [u8]| -> Result<()> {
+        fn inner(decryptor: &Decryptor<'_>, buf: &mut [u8]) -> Result<()> {
             fn verify_mac(data: &[u8], key: &HmacSha256Key, tag: &HmacSha256Output) -> Result<()> {
                 let mut mac = HmacSha256::new_from_slice(key).unwrap();
                 mac.update(data);
@@ -118,8 +117,8 @@ impl<'c> Decryptor<'c> {
             cipher.apply_keystream(buf);
             let data = [&decryptor.header.as_bytes(), decryptor.ciphertext].concat();
             verify_mac(&data, &decryptor.dk.mac(), &decryptor.mac)
-        };
-        inner(self, buf.as_mut())
+        }
+        inner(&self, buf.as_mut())
     }
 
     /// Decrypts the ciphertext and into a newly allocated [`Vec`].
