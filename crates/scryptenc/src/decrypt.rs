@@ -51,7 +51,7 @@ impl<'c> Decryptor<'c> {
     /// let cipher = Decryptor::new(&ciphertext, passphrase).unwrap();
     /// ```
     pub fn new(ciphertext: &'c impl AsRef<[u8]>, passphrase: impl AsRef<[u8]>) -> Result<Self> {
-        fn inner(ciphertext: &'c [u8], passphrase: &[u8]) -> Result<Self> {
+        fn inner(ciphertext: &'c [u8], passphrase: &[u8]) -> Result<Decryptor<'c>> {
             let mut header = Header::parse(ciphertext)?;
             header.verify_checksum(&ciphertext[48..64])?;
 
@@ -66,7 +66,7 @@ impl<'c> Decryptor<'c> {
             let (ciphertext, mac) =
                 ciphertext[HEADER_SIZE..].split_at(ciphertext.len() - HEADER_SIZE - TAG_SIZE);
             let mac = mac.try_into().unwrap();
-            Ok(Self {
+            Ok(Decryptor {
                 header,
                 dk,
                 ciphertext,
@@ -105,7 +105,7 @@ impl<'c> Decryptor<'c> {
     /// assert_eq!(buf, *data);
     /// ```
     pub fn decrypt<B: AsMut<[u8]> + ?Sized>(self, buf: &mut B) -> Result<()> {
-        fn inner(decryptor: Self, buf: &mut [u8]) -> Result<()> {
+        fn inner(decryptor: Decryptor<'c>, buf: &mut [u8]) -> Result<()> {
             fn verify_mac(data: &[u8], key: &HmacSha256Key, tag: &HmacSha256Output) -> Result<()> {
                 let mut mac = HmacSha256::new_from_slice(key).unwrap();
                 mac.update(data);
