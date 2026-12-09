@@ -118,7 +118,7 @@ impl<'c> Decryptor<'c> {
             let data = [&decryptor.header.as_bytes(), decryptor.ciphertext].concat();
             verify_mac(&data, &decryptor.dk.mac(), &decryptor.mac)
         }
-        inner(self, buf.as_mut())
+        inner(&self, buf.as_mut())
     }
 
     /// Decrypts the ciphertext and into a newly allocated [`Vec`].
