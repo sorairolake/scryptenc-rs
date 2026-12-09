@@ -65,7 +65,7 @@ impl<'m> Encryptor<'m> {
         passphrase: impl AsRef<[u8]>,
         params: Params,
     ) -> Self {
-        let inner = |plaintext: &'m [u8], passphrase: &[u8], params: Params| -> Self {
+        fn inner(plaintext: &'m [u8], passphrase: &[u8], params: Params) -> Self {
             let mut header = Header::new(params);
 
             // The derived key size is 64 bytes. The first 256 bits are for
@@ -82,7 +82,7 @@ impl<'m> Encryptor<'m> {
                 dk,
                 plaintext,
             }
-        };
+        }
         inner(plaintext.as_ref(), passphrase.as_ref(), params)
     }
 
@@ -110,7 +110,7 @@ impl<'m> Encryptor<'m> {
     /// assert_ne!(buf.as_slice(), data);
     /// ```
     pub fn encrypt<B: AsMut<[u8]> + ?Sized>(self, buf: &mut B) {
-        let inner = |encryptor: Self, buf: &mut [u8]| {
+        fn inner(encryptor: Self, buf: &mut [u8]) {
             fn compute_mac(data: &[u8], key: &HmacSha256Key) -> HmacSha256Output {
                 let mut mac = HmacSha256::new_from_slice(key).unwrap();
                 mac.update(data);
@@ -126,7 +126,7 @@ impl<'m> Encryptor<'m> {
             cipher.apply_keystream(body);
             let mac = compute_mac(&buf[..bound.1], &encryptor.dk.mac());
             buf[bound.1..].copy_from_slice(&mac);
-        };
+        }
         inner(self, buf.as_mut());
     }
 
