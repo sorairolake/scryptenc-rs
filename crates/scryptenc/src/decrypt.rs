@@ -26,7 +26,6 @@ pub struct Decryptor<'c> {
 }
 
 impl<'c> Decryptor<'c> {
-    #[expect(clippy::missing_panics_doc)]
     /// Creates a new `Decryptor`.
     ///
     /// # Errors
@@ -105,7 +104,7 @@ impl<'c> Decryptor<'c> {
     /// assert_eq!(buf, *data);
     /// ```
     pub fn decrypt<B: AsMut<[u8]> + ?Sized>(self, buf: &mut B) -> Result<()> {
-        fn inner<'c>(decryptor: Decryptor<'c>, buf: &mut [u8]) -> Result<()> {
+        fn inner(decryptor: &Decryptor<'_>, buf: &mut [u8]) -> Result<()> {
             fn verify_mac(data: &[u8], key: &HmacSha256Key, tag: &HmacSha256Output) -> Result<()> {
                 let mut mac = HmacSha256::new_from_slice(key).unwrap();
                 mac.update(data);
