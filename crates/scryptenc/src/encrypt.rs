@@ -126,7 +126,7 @@ impl<'m> Encryptor<'m> {
             let mac = compute_mac(&buf[..bound.1], &encryptor.dk.mac());
             buf[bound.1..].copy_from_slice(&mac);
         }
-        inner(self, buf.as_mut());
+        inner(&self, buf.as_mut());
     }
 
     /// Encrypts the plaintext and into a newly allocated [`Vec`].
