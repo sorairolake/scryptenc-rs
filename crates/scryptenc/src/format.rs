@@ -73,15 +73,11 @@ pub const TAG_SIZE: usize = <HmacSha256 as OutputSizeUser>::OutputSize::USIZE;
 
 /// Version of the scrypt encrypted data format.
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+#[repr(u8)]
 enum Version {
     /// Version 0.
     #[default]
     V0,
-
-    #[expect(dead_code)]
-    /// Version 1.
-    #[doc(hidden)]
-    V1,
 }
 
 impl From<Version> for u8 {
@@ -268,7 +264,6 @@ mod tests {
     #[test]
     fn version() {
         assert_eq!(Version::V0 as u8, 0);
-        assert_eq!(Version::V1 as u8, 1);
     }
 
     #[test]
@@ -279,29 +274,19 @@ mod tests {
     #[test]
     fn clone_version() {
         assert_eq!(Version::V0.clone(), Version::V0);
-        assert_eq!(Version::V1.clone(), Version::V1);
     }
 
     #[test]
     fn copy_version() {
-        {
-            let a = Version::V0;
-            let b = a;
-            assert_eq!(a, b);
-        }
-
-        {
-            let a = Version::V1;
-            let b = a;
-            assert_eq!(a, b);
-        }
+        let a = Version::V0;
+        let b = a;
+        assert_eq!(a, b);
     }
 
     #[cfg(feature = "alloc")]
     #[test]
     fn debug_version() {
         assert_eq!(format!("{:?}", Version::V0), "V0");
-        assert_eq!(format!("{:?}", Version::V1), "V1");
     }
 
     #[test]
@@ -312,15 +297,11 @@ mod tests {
     #[test]
     fn version_equality() {
         assert_eq!(Version::V0, Version::V0);
-        assert_ne!(Version::V0, Version::V1);
-        assert_ne!(Version::V1, Version::V0);
-        assert_eq!(Version::V1, Version::V1);
     }
 
     #[test]
     fn from_version_to_u8() {
         assert_eq!(u8::from(Version::V0), 0);
-        assert_eq!(u8::from(Version::V1), 1);
     }
 
     #[test]
