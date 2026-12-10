@@ -78,11 +78,6 @@ enum Version {
     /// Version 0.
     #[default]
     V0,
-
-    #[expect(dead_code)]
-    /// Version 1.
-    #[doc(hidden)]
-    V1,
 }
 
 impl From<Version> for u8 {
