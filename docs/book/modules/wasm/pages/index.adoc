@@ -5,7 +5,7 @@
 = Wasm Bindings for scryptenc
 :project-url: https://github.com/sorairolake/scryptenc-rs
 :shields-url: https://img.shields.io
-:ci-badge: {shields-url}/github/actions/workflow/status/sorairolake/scryptenc-rs/CI.yaml?branch=develop&style=for-the-badge&logo=github&label=CI
+:ci-badge: {shields-url}/github/actions/workflow/status/sorairolake/scryptenc-rs/ci.yaml?branch=develop&style=for-the-badge&logo=github&label=CI
 :ci-url: {project-url}/actions?query=branch%3Adevelop+workflow%3ACI++
 :npm-version-badge: {shields-url}/npm/v/%40sorairolake%2Fscryptenc-wasm?style=for-the-badge&logo=npm
 :npm-version-url: https://www.npmjs.com/package/@sorairolake/scryptenc-wasm
