@@ -21,10 +21,10 @@ jobs:
   get-version:
     name: Get version
     runs-on: ubuntu-26.04
-    timeout-minutes: 30
     outputs:
       version: ${{ steps.get_version.outputs.version }}
       version_without_v: ${{ steps.get_version_without_v.outputs.version-without-v }}
+    timeout-minutes: 30
     steps:
       - name: Get version
         id: get_version
