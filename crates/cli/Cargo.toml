@@ -37,7 +37,7 @@ serde = { version = "1.0.230", features = ["derive"], optional = true }
 serde_json = { version = "1.0.157", optional = true }
 sysexits = "0.13.0"
 sysinfo = "0.40.5"
-thiserror = "2.0.21"
+thiserror = "2.0.24"
 
 [dev-dependencies]
 assert_cmd = "2.2.2"
